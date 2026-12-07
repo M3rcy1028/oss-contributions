@@ -1,0 +1,27 @@
+{
+  "no_filters_no_ml.json": {
+    "toss_findings": 24,
+    "total_findings": 896,
+    "filtered_negative_cases": 0
+  },
+  "no_ml.json": {
+    "toss_findings": 8,
+    "total_findings": 690,
+    "filtered_negative_cases": 16
+  },
+  "output.json": {
+    "toss_findings": 8,
+    "total_findings": 640,
+    "filtered_negative_cases": 16
+  },
+  "doc.json": {
+    "toss_findings": 8,
+    "total_findings": 1086,
+    "filtered_negative_cases": 16
+  },
+  "depth_3_pedantic.json": {
+    "toss_findings": 8,
+    "total_findings": 926,
+    "filtered_negative_cases": 16
+  }
+}

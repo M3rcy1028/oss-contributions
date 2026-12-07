@@ -1,0 +1,35 @@
+tests/test_app.py::TestMain::test_data_scan_doc_p
+tests/test_app.py::TestMain::test_data_scan_regex_p
+tests/test_app.py::TestMain::test_data_scan_no_filters_p
+tests/test_app.py::TestMain::test_data_scan_output_p
+tests/test_app.py::TestMain::test_data_scan_depth_3_pedantic_p
+tests/test_main.py::TestMain::test_rules_ml_n
+tests/test_main.py::TestMain::test_rules_ml_p
+tests/test_main.py::TestMain::test_depth_p
+tests/filters/test_value_pattern_check.py::TestValuePatternCheck::test_ascending_pattern_check_n
+tests/filters/test_value_pattern_check.py::TestValuePatternCheck::test_ascending_pattern_check_p
+tests/filters/test_value_pattern_check.py::TestValuePatternCheck::test_descending_pattern_check_n
+tests/filters/test_value_pattern_check.py::TestValuePatternCheck::test_descending_pattern_check_p
+tests/filters/test_value_pattern_check.py::TestValuePatternCheck::test_duple_pattern_check_n
+tests/filters/test_value_pattern_check.py::TestValuePatternCheck::test_duple_pattern_check_p
+tests/filters/test_value_pattern_check.py::TestValuePatternCheck::test_equal_pattern_check_n
+tests/filters/test_value_pattern_check.py::TestValuePatternCheck::test_equal_pattern_check_p
+tests/filters/test_value_pattern_check.py::TestValuePatternCheck::test_init_n
+tests/filters/test_value_pattern_check.py::TestValuePatternCheck::test_init_p
+tests/filters/test_value_pattern_check.py::TestValuePatternCheck::test_min_patter_len_n
+tests/filters/test_line_specific_key_check.py::TestLineSpecificKeyCheck::test_line_specific_key_check_p["AwsAccessKey": "AKIAGIREOGIAWSKEY123,]
+tests/filters/test_line_specific_key_check.py::TestLineSpecificKeyCheck::test_line_specific_key_check_n["AwsAccessKey": enc("AKIAGIREOGIAWSKEY123"),]
+tests/filters/test_line_specific_key_check.py::TestLineSpecificKeyCheck::test_line_specific_key_check_n["AwsAccessKey as example": "AKIAGIREXAMPLEKEY123"]
+tests/rules/test_rule.py::TestRuleConfigParsing::test_create_from_config_p[rule_config0]
+tests/rules/test_rule.py::TestRuleConfigParsing::test_create_from_config_p[rule_config1]
+tests/rules/test_rule.py::TestRuleConfigParsing::test_create_from_malformed_config_n[rule_config0-severity-none]
+tests/rules/test_rule.py::TestRuleConfigParsing::test_create_from_malformed_config_n[rule_config0-type-none]
+tests/rules/test_rule.py::TestRuleConfigParsing::test_create_from_malformed_config_n[rule_config0-filter_type-none]
+tests/rules/test_rule.py::TestRuleConfigParsing::test_create_from_malformed_config_n[rule_config1-severity-none]
+tests/rules/test_rule.py::TestRuleConfigParsing::test_create_from_malformed_config_n[rule_config1-type-none]
+tests/rules/test_rule.py::TestRuleConfigParsing::test_create_from_malformed_config_n[rule_config1-filter_type-none]
+tests/rules/test_rule.py::TestRuleConfigParsing::test_create_from_missing_fields_n
+tests/filters/test_value_pattern_check.py::TestValuePatternCheckFixture::test_value_similarity_check_n[000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f20212223242526]
+tests/filters/test_value_pattern_check.py::TestValuePatternCheckFixture::test_value_similarity_check_n[c0ffeecc-dead-beef-cafe-1a2b3c4d5e6f]
+tests/filters/test_value_pattern_check.py::TestValuePatternCheckFixture::test_value_similarity_check_n[123456ff-dead-beef-cafe-7a24ca6a903c]
+tests/filters/test_value_pattern_check.py::TestValuePatternCheckFixture::test_value_similarity_check_n[ffffff00-dead-beef-cafe-4a25c06a902d]

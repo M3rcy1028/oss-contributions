@@ -1,0 +1,170 @@
+[
+  {
+    "line": 6,
+    "text": "live_sk_KeUOtY3ypCYdEtNjy38SFStm8kQiPva9",
+    "kind": "positive",
+    "value": "live_sk_KeUOtY3ypCYdEtNjy38SFStm8kQiPva9"
+  },
+  {
+    "line": 7,
+    "text": "value = \"test_sk_KeUOtY3ypCYdEtNjy38SFStm8kQiPva9Tol8qF2UmsTNPeDH\"",
+    "kind": "positive",
+    "value": "test_sk_KeUOtY3ypCYdEtNjy38SFStm8kQiPva9Tol8qF2UmsTNPeDH"
+  },
+  {
+    "line": 8,
+    "text": "new PaymentClient(\"live_gsk_KeUOtY3ypCYdEtNjy38SFStm8kQiPva9Tol8qF2UmsTNPeDHW3QhgDBTbbJdXmD3\")",
+    "kind": "positive",
+    "value": "live_gsk_KeUOtY3ypCYdEtNjy38SFStm8kQiPva9Tol8qF2UmsTNPeDHW3QhgDBTbbJdXmD3"
+  },
+  {
+    "line": 9,
+    "text": "curl -u \"test_gsk_KeUOtY3ypCYdEtNjy38SFStm8kQiPva9Tol8qF2UmsTNPeDHW3QhgDBTbbJdXmD3KeUOtY3ypCYdEtNjy38SFStm8kQiPva9:\" https://api.tosspayments.com/v1/payments",
+    "kind": "positive",
+    "value": "test_gsk_KeUOtY3ypCYdEtNjy38SFStm8kQiPva9Tol8qF2UmsTNPeDHW3QhgDBTbbJdXmD3KeUOtY3ypCYdEtNjy38SFStm8kQiPva9"
+  },
+  {
+    "line": 10,
+    "text": "live_ck_KeUOtY3ypCYdEtNj",
+    "kind": "positive",
+    "value": "live_ck_KeUOtY3ypCYdEtNj"
+  },
+  {
+    "line": 11,
+    "text": "value = \"test_ck_KeUOtY3ypCYdEtNjy38SFStm8kQiPva9\"",
+    "kind": "positive",
+    "value": "test_ck_KeUOtY3ypCYdEtNjy38SFStm8kQiPva9"
+  },
+  {
+    "line": 12,
+    "text": "createPayment(\"live_gck_KeUOtY3ypCYdEtNjy38SFStm8kQiPva9Tol8qF2UmsTNPeDHW3QhgDBTbbJdXmD3\")",
+    "kind": "positive",
+    "value": "live_gck_KeUOtY3ypCYdEtNjy38SFStm8kQiPva9Tol8qF2UmsTNPeDHW3QhgDBTbbJdXmD3"
+  },
+  {
+    "line": 13,
+    "text": "test_gck_KeUOtY3ypCYdEtNjy38SFStm8kQiPva9Tol8qF2UmsTNPeDHW3QhgDBTbbJdXmD3KeUOtY3ypCYdEtNjy38SFStm8kQiPva9Tol8qF2UmsTNPeDHW3QhgDBTbbJdXmD3K",
+    "kind": "positive",
+    "value": "test_gck_KeUOtY3ypCYdEtNjy38SFStm8kQiPva9Tol8qF2UmsTNPeDHW3QhgDBTbbJdXmD3KeUOtY3ypCYdEtNjy38SFStm8kQiPva9Tol8qF2UmsTNPeDHW3QhgDBTbbJdXmD3K"
+  },
+  {
+    "line": 15,
+    "text": "live_sk_KeUOtY3ypCYdEtNjy38SFTESTEXAMPLE",
+    "kind": "example",
+    "value": "live_sk_KeUOtY3ypCYdEtNjy38SFTESTEXAMPLE"
+  },
+  {
+    "line": 16,
+    "text": "test_sk_KeUOtY3ypCYdEtNjy38SFTESTEXAMPLE",
+    "kind": "example",
+    "value": "test_sk_KeUOtY3ypCYdEtNjy38SFTESTEXAMPLE"
+  },
+  {
+    "line": 17,
+    "text": "live_gsk_KeUOtY3ypCYdEtNjy38SFTESTEXAMPLE",
+    "kind": "example",
+    "value": "live_gsk_KeUOtY3ypCYdEtNjy38SFTESTEXAMPLE"
+  },
+  {
+    "line": 18,
+    "text": "test_gsk_KeUOtY3ypCYdEtNjy38SFTESTEXAMPLE",
+    "kind": "example",
+    "value": "test_gsk_KeUOtY3ypCYdEtNjy38SFTESTEXAMPLE"
+  },
+  {
+    "line": 19,
+    "text": "live_ck_KeUOtY3ypCYdEtNjy38SFTESTEXAMPLE",
+    "kind": "example",
+    "value": "live_ck_KeUOtY3ypCYdEtNjy38SFTESTEXAMPLE"
+  },
+  {
+    "line": 20,
+    "text": "test_ck_KeUOtY3ypCYdEtNjy38SFTESTEXAMPLE",
+    "kind": "example",
+    "value": "test_ck_KeUOtY3ypCYdEtNjy38SFTESTEXAMPLE"
+  },
+  {
+    "line": 21,
+    "text": "live_gck_KeUOtY3ypCYdEtNjy38SFTESTEXAMPLE",
+    "kind": "example",
+    "value": "live_gck_KeUOtY3ypCYdEtNjy38SFTESTEXAMPLE"
+  },
+  {
+    "line": 22,
+    "text": "test_gck_KeUOtY3ypCYdEtNjy38SFTESTEXAMPLE",
+    "kind": "example",
+    "value": "test_gck_KeUOtY3ypCYdEtNjy38SFTESTEXAMPLE"
+  },
+  {
+    "line": 24,
+    "text": "live_sk_KeUOtY3ypCY12345",
+    "kind": "sequence",
+    "value": "live_sk_KeUOtY3ypCY12345"
+  },
+  {
+    "line": 25,
+    "text": "test_sk_KeUOtY3ypCY12345",
+    "kind": "sequence",
+    "value": "test_sk_KeUOtY3ypCY12345"
+  },
+  {
+    "line": 26,
+    "text": "live_gsk_KeUOtY3ypCY12345",
+    "kind": "sequence",
+    "value": "live_gsk_KeUOtY3ypCY12345"
+  },
+  {
+    "line": 27,
+    "text": "test_gsk_KeUOtY3ypCY12345",
+    "kind": "sequence",
+    "value": "test_gsk_KeUOtY3ypCY12345"
+  },
+  {
+    "line": 28,
+    "text": "live_ck_KeUOtY3ypCY12345",
+    "kind": "sequence",
+    "value": "live_ck_KeUOtY3ypCY12345"
+  },
+  {
+    "line": 29,
+    "text": "test_ck_KeUOtY3ypCY12345",
+    "kind": "sequence",
+    "value": "test_ck_KeUOtY3ypCY12345"
+  },
+  {
+    "line": 30,
+    "text": "live_gck_KeUOtY3ypCY12345",
+    "kind": "sequence",
+    "value": "live_gck_KeUOtY3ypCY12345"
+  },
+  {
+    "line": 31,
+    "text": "test_gck_KeUOtY3ypCY12345",
+    "kind": "sequence",
+    "value": "test_gck_KeUOtY3ypCY12345"
+  },
+  {
+    "line": 33,
+    "text": "live_sk_KeUOtY3ypCYdEtN",
+    "kind": "invalid",
+    "value": null
+  },
+  {
+    "line": 34,
+    "text": "LIVE_SK_KeUOtY3ypCYdEtNjy38SFStm8kQiPva9",
+    "kind": "invalid",
+    "value": null
+  },
+  {
+    "line": 35,
+    "text": "prefix_live_gck_KeUOtY3ypCYdEtNjy38SFStm8kQiPva9",
+    "kind": "invalid",
+    "value": null
+  },
+  {
+    "line": 36,
+    "text": "test_gsk_KeUOtY3ypCYdEtNjy38SFStm8kQiPva9_suffix",
+    "kind": "invalid",
+    "value": null
+  }
+]

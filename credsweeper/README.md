@@ -62,6 +62,8 @@ live_sk_KeUOtY3ypCYdEtNjy38SFStm8kQiPva9
 - upstream에서는 최종 제출 커밋 `c0ece50`에 대한 **CI 검사 27개가 모두 통과**했습니다. [CI 결과](https://github.com/Samsung/CredSweeper/pull/1038/checks)
 - 초기 재현 비교와 최종 검증 수치는 [검증 기록](evidence/verification.json)에 정리했습니다. 
 
+- [테스트 자료](tests/): 합성 샘플 28건과 실행한 pytest 테스트 35개 목록.
+
 ## 기여 결과
 
 - 2026년 12월 7일에 `babenek`이 PR을 병합했습니다. `babenek`과 `Pomidorry`의 승인을 받았고, 연결된 미탐 이슈도 닫혔습니다.
