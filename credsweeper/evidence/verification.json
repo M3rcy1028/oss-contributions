@@ -1,0 +1,57 @@
+{
+  "project": "Samsung/CredSweeper",
+  "contribution": "Toss Payments key detection",
+  "evidence_checked_on": "2026-12-07",
+  "synthetic_samples_only": true,
+  "initial_reproduction": {
+    "base_commit": "cf0d8b5f658489edab7cb2193f55ee54baec583f",
+    "initial_rule_commit": "f624c44b276c55460bdcbac6a6de8ca636db93ce",
+    "scope": "Four secret-key prefixes in four previously missed contexts; this records the initial secret-key proposal, before the public-client rule was added during review.",
+    "contexts": ["bare", "generic_assignment", "constructor", "curl"],
+    "secret_prefix_count": 4,
+    "case_count_per_mode": 16,
+    "default": { "before_detected": 0, "after_detected": 16 },
+    "without_ml": { "before_detected": 0, "after_detected": 16 },
+    "source": "https://github.com/Samsung/CredSweeper/issues/1037"
+  },
+  "final_submission": {
+    "commit": "c0ece5050f41868195de34184b88954a9ebf772f",
+    "rules_added": 2,
+    "supported_prefixes": 8,
+    "sample_cases": {
+      "positive_secret": 4,
+      "positive_client": 4,
+      "example_markers": 8,
+      "ascending_sequences": 8,
+      "malformed": 4,
+      "total": 28
+    },
+    "report_counts": {
+      "unfiltered_toss_findings": 24,
+      "filtered_toss_findings": 8,
+      "filtered_negative_samples": 16,
+      "malformed_samples_in_unfiltered_report": 0
+    },
+    "focused_pytest": {
+      "selected": 35,
+      "passed": 35,
+      "exit_code": 0,
+      "scope": "Existing report, filter, rule-config and integrity tests; sample-case counts are a separate unit."
+    },
+    "upstream_ci": {
+      "checks": 27,
+      "successful_checks": 27,
+      "url": "https://github.com/Samsung/CredSweeper/pull/1038/checks"
+    },
+    "source": "https://github.com/Samsung/CredSweeper/pull/1038"
+  },
+  "merge": {
+    "commit": "27bde9c7d4f65660b9d4d36ea3cf18ac0315b246",
+    "merged_at": "2026-12-07T08:38:16Z",
+    "merged_at_kst": "2026-12-07T17:38:16+09:00",
+    "merged_by": "babenek",
+    "approved_by": ["babenek", "Pomidorry"],
+    "issue": "https://github.com/Samsung/CredSweeper/issues/1037",
+    "pull_request": "https://github.com/Samsung/CredSweeper/pull/1038"
+  }
+}
