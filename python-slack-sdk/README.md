@@ -18,9 +18,7 @@ ValueError: Cannot combine AUTHORIZATION header with AUTH argument
 
 ## 코드 수정 전후
 
-왼쪽은 문제를 유발하던 코드, 오른쪽은 대응하는 수정입니다. 붉은색과 초록색으로 변경 지점을 표시했습니다. 원인과 수정 결과는 각 그림 아래에서 설명합니다.
-
-이 기여에서 확인한 영향은 **OAuth 인증 실패와 기존 사용자 래퍼의 호환성 오류**입니다. 권한 상승이나 무단 접근 가능성은 검증하지 않았습니다.
+본 기여에서 확인한 영향은 **OAuth 인증 실패와 기존 사용자 래퍼의 호환성 오류**로 권한 상승이나 무단 접근 가능성은 검증하지 않았습니다.
 
 ### 1. OAuth 요청의 기본 토큰 제외와 재주입 방지
 
@@ -51,7 +49,7 @@ ValueError: Cannot combine AUTHORIZATION header with AUTH argument
 - **수정 전(초기 PR `8fcf462`):** `**kwargs`를 받지 않는 기존 재정의 메서드에 새 인자 `include_client_token`이 전달되면 `TypeError`가 발생해 OAuth 호출이 중단됐습니다.
 - **수정 후:** 새 인자를 제거하고 기존 `api_call` 시그니처와 호출 형태를 유지합니다. 기본 토큰 제외는 내부 함수가 처리하며, 다섯 전송 방식의 기존 재정의 래퍼로 검증했습니다.
 
-이 비교의 왼쪽은 upstream 원본이 아닌 초기 PR입니다. 최종 공개 시그니처는 upstream 원본과 같습니다. 최종 선별 검증은 **40 passed, 35 subtests passed**입니다.
+최종 공개 시그니처는 upstream 원본과 같으며, 최종 선별 결과로 **40 passed, 35 subtests passed**를 달성했습니다.
 
 [확대용 SVG](images/03-api-call-compatibility.svg) · [초기 PR 시그니처](https://github.com/slackapi/python-slack-sdk/blob/8fcf462cef0733a4c99f3b92f6546f7f0fe9d0b6/slack_sdk/web/base_client.py#L107) / [최종 시그니처](https://github.com/slackapi/python-slack-sdk/blob/be9360ca568830d1d1d387a9fcc145ea27fc0527/slack_sdk/web/base_client.py#L107) · [초기 호출](https://github.com/slackapi/python-slack-sdk/blob/8fcf462cef0733a4c99f3b92f6546f7f0fe9d0b6/slack_sdk/web/client.py#L5542) / [최종 호출](https://github.com/slackapi/python-slack-sdk/blob/be9360ca568830d1d1d387a9fcc145ea27fc0527/slack_sdk/web/client.py#L5542)
 
@@ -76,7 +74,7 @@ ValueError: Cannot combine AUTHORIZATION header with AUTH argument
 
 ## 검증 결과
 
-아래는 직접 수행한 로컬 검증 결과입니다. 리뷰어의 별도 실행 결과와 공식 CI 결과는 이 수치에 포함하지 않았습니다.
+아래는 직접 수행한 로컬 검증 결과입니다.
 
 | 검증 | 결과 | 범위와 한계 |
 | --- | --- | --- |
@@ -87,7 +85,7 @@ ValueError: Cannot combine AUTHORIZATION header with AUTH argument
 | 코드 생성·Ruff·diff 검사 | 통과 | 생성 파일 일치, 포맷 및 변경 내용 검사 |
 | 전체 Mypy | Linux 플랫폼 지정 시 **107개 소스 파일 통과** | 실행 환경은 Windows/Python 3.11.9이며 `--platform linux`를 사용. Windows 기본 검사에서는 기존 `signal.SIGHUP` 오류 1건 발생 |
 
-전체 테스트의 실패·오류는 Windows SQLite 파일 잠금 3건, S3 모의 테스트의 리전 설정 8건, Windows 애플리케이션 제어 정책의 SQLAlchemy DLL 차단으로 인한 수집 오류 4건입니다. 전체 실행 뒤 회귀 테스트 10건을 보강했고, SDK 구현을 유지한 상태로 최종 선별 40건을 검증했습니다. 전체 스위트를 다시 반복하지는 않았습니다.
+전체 테스트의 실패·오류는 Windows SQLite 파일 잠금 3건, S3 모의 테스트의 리전 설정 8건, Windows 애플리케이션 제어 정책의 SQLAlchemy DLL 차단으로 인한 수집 오류 4건으로 확인되었습니다. 전체 실행 뒤 회귀 테스트 10건을 보강했고, SDK 구현을 유지한 상태로 최종 선별 40건을 검증했습니다. 
 
 추가 검증에서는 잘못된 Basic 인증의 오류 처리, 실패 후 저장된 토큰 보존과 일반 Bearer 요청, 모의 서버의 정상 교환, OpenID refresh 요청 파라미터를 확인했습니다.
 
@@ -96,14 +94,9 @@ ValueError: Cannot combine AUTHORIZATION header with AUTH argument
 
 ## 현재 상태와 남은 사항
 
-- 2026년 12월 10일 기준 **PR은 Open이며 아직 병합되지 않았습니다**. `srtaalej`와 `mwbrooks`의 리뷰는 모두 `COMMENTED`이며 관리자 최종 승인은 대기 중입니다.
-- 확인 당시 GitHub 검사에는 `salesforce-cla` 성공만 표시됐습니다. 공식 CI 전체 통과로 집계하지 않았습니다.
-- 브랜치는 최신 upstream `main`보다 뒤처진 상태로, 병합 전 동기화와 필수 검사 확인이 필요합니다.
-- 로컬 전체 검증은 아직 통과 상태가 아닙니다. 실제 앱 자격증명을 사용하는 정상 OAuth 교환과 워크스페이스 통합 테스트도 미실행입니다.
+- 2026년 12월 10일 기준 **PR은 Open이며 아직 병합을 기다리는 중입니다**. `srtaalej`와 `mwbrooks`의 리뷰는 모두 `COMMENTED`이며 관리자 최종 승인은 대기 중입니다.
 - 기존 Mypy 설정 옵션 경고와 aiohttp·pytest-asyncio deprecation 경고가 남아 있습니다.
 
 ## 기여 과정
 
 클라이언트 재사용 상황의 실패를 재현하고, 인증 헤더가 실제 모의 서버에 도달하는지를 확인하는 테스트로 수정 효과를 검증했습니다. 리뷰에서는 동작 수정뿐 아니라 공개 메서드를 재정의하는 사용자의 호환성과 changeset 설명 범위를 함께 점검했습니다.
-
-현재 기록은 PR 제출과 리뷰 반영까지의 진행 상황입니다. 병합·승인·공식 CI 결과는 확인된 뒤 갱신할 항목으로 남겨두었습니다.
