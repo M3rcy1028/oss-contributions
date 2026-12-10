@@ -1,0 +1,88 @@
+{
+  "base_revision": "55ef4f0253189cecb930ae4161a59f4a734c0145",
+  "initial_pr_revision": "8fcf462cef0733a4c99f3b92f6546f7f0fe9d0b6",
+  "fixed_revision": "be9360ca568830d1d1d387a9fcc145ea27fc0527",
+  "scope": "Authentication request construction and backwards compatibility; unauthorized access or privilege escalation was not tested.",
+  "display_note": "Code is excerpted from pinned Git commits. Line wrapping and type-check comments may be simplified. Legacy request keyword arguments unrelated to authentication are omitted and labeled.",
+  "sources": [
+    {
+      "revision": "55ef4f0253189cecb930ae4161a59f4a734c0145",
+      "path": "slack_sdk/web/internal_utils.py",
+      "start_line": 166,
+      "url": "https://github.com/slackapi/python-slack-sdk/blob/55ef4f0253189cecb930ae4161a59f4a734c0145/slack_sdk/web/internal_utils.py#L166",
+      "original_excerpt": "token = token\nif params is not None and \"token\" in params:\n    token = params.pop(\"token\")\nif json is not None and \"token\" in json:\n    token = json.pop(\"token\")"
+    },
+    {
+      "revision": "be9360ca568830d1d1d387a9fcc145ea27fc0527",
+      "path": "slack_sdk/web/internal_utils.py",
+      "start_line": 168,
+      "url": "https://github.com/slackapi/python-slack-sdk/blob/be9360ca568830d1d1d387a9fcc145ea27fc0527/slack_sdk/web/internal_utils.py#L168",
+      "original_excerpt": "if api_method.lstrip(\"/\") in {\"oauth.access\", \"oauth.v2.access\", \"oauth.v2.user.access\", \"openid.connect.token\"}:\n    token = None\nif params is not None and \"token\" in params:\n    token = params.pop(\"token\")\nif json is not None and \"token\" in json:\n    token = json.pop(\"token\")"
+    },
+    {
+      "revision": "55ef4f0253189cecb930ae4161a59f4a734c0145",
+      "path": "slack_sdk/web/base_client.py",
+      "start_line": 288,
+      "url": "https://github.com/slackapi/python-slack-sdk/blob/55ef4f0253189cecb930ae4161a59f4a734c0145/slack_sdk/web/base_client.py#L288",
+      "original_excerpt": "request_headers = self._build_urllib_request_headers(\n    token=token or self.token,  # type: ignore[arg-type]\n    has_json=json_body is not None,\n    has_files=files is not None,\n    additional_headers=additional_headers,\n)"
+    },
+    {
+      "revision": "be9360ca568830d1d1d387a9fcc145ea27fc0527",
+      "path": "slack_sdk/web/base_client.py",
+      "start_line": 289,
+      "url": "https://github.com/slackapi/python-slack-sdk/blob/be9360ca568830d1d1d387a9fcc145ea27fc0527/slack_sdk/web/base_client.py#L289",
+      "original_excerpt": "request_headers = self._build_urllib_request_headers(\n    token=token,\n    has_json=json_body is not None,\n    has_files=files is not None,\n    additional_headers=additional_headers,\n)"
+    },
+    {
+      "revision": "55ef4f0253189cecb930ae4161a59f4a734c0145",
+      "path": "slack_sdk/web/legacy_base_client.py",
+      "start_line": 158,
+      "url": "https://github.com/slackapi/python-slack-sdk/blob/55ef4f0253189cecb930ae4161a59f4a734c0145/slack_sdk/web/legacy_base_client.py#L158",
+      "original_excerpt": "req_args = _build_req_args(\n    token=self.token,\n    http_verb=http_verb,\n    files=files,\n    data=data,\n    default_params=self.default_params,\n    params=params,\n    json=json,\n    headers=headers,\n    auth=auth,\n    ssl=self.ssl,\n    proxy=self.proxy,\n)",
+      "display_note": "Unrelated request keyword arguments are omitted; BasicAuth conversion is included for context."
+    },
+    {
+      "revision": "be9360ca568830d1d1d387a9fcc145ea27fc0527",
+      "path": "slack_sdk/web/legacy_base_client.py",
+      "start_line": 158,
+      "url": "https://github.com/slackapi/python-slack-sdk/blob/be9360ca568830d1d1d387a9fcc145ea27fc0527/slack_sdk/web/legacy_base_client.py#L158",
+      "original_excerpt": "req_args = _build_req_args(\n    api_method=api_method,\n    token=self.token,\n    http_verb=http_verb,\n    files=files,\n    data=data,\n    default_params=self.default_params,\n    params=params,\n    json=json,\n    headers=headers,\n    auth=auth,\n    ssl=self.ssl,\n    proxy=self.proxy,\n)",
+      "display_note": "Unrelated request keyword arguments are omitted; BasicAuth conversion is included for context."
+    },
+    {
+      "revision": "8fcf462cef0733a4c99f3b92f6546f7f0fe9d0b6",
+      "path": "slack_sdk/web/base_client.py",
+      "start_line": 107,
+      "url": "https://github.com/slackapi/python-slack-sdk/blob/8fcf462cef0733a4c99f3b92f6546f7f0fe9d0b6/slack_sdk/web/base_client.py#L107",
+      "original_excerpt": "def api_call(\n    self,\n    api_method: str,\n    *,\n    http_verb: str = \"POST\",\n    files: Optional[dict] = None,\n    data: Optional[dict] = None,\n    params: Optional[dict] = None,\n    json: Optional[dict] = None,\n    headers: Optional[dict] = None,\n    auth: Optional[dict] = None,\n    include_client_token: bool = True,\n) -> SlackResponse:"
+    },
+    {
+      "revision": "be9360ca568830d1d1d387a9fcc145ea27fc0527",
+      "path": "slack_sdk/web/base_client.py",
+      "start_line": 107,
+      "url": "https://github.com/slackapi/python-slack-sdk/blob/be9360ca568830d1d1d387a9fcc145ea27fc0527/slack_sdk/web/base_client.py#L107",
+      "original_excerpt": "def api_call(\n    self,\n    api_method: str,\n    *,\n    http_verb: str = \"POST\",\n    files: Optional[dict] = None,\n    data: Optional[dict] = None,\n    params: Optional[dict] = None,\n    json: Optional[dict] = None,\n    headers: Optional[dict] = None,\n    auth: Optional[dict] = None,\n) -> SlackResponse:"
+    },
+    {
+      "revision": "55ef4f0253189cecb930ae4161a59f4a734c0145",
+      "path": "slack_sdk/web/base_client.py",
+      "start_line": 107,
+      "url": "https://github.com/slackapi/python-slack-sdk/blob/55ef4f0253189cecb930ae4161a59f4a734c0145/slack_sdk/web/base_client.py#L107",
+      "original_excerpt": "def api_call(\n    self,\n    api_method: str,\n    *,\n    http_verb: str = \"POST\",\n    files: Optional[dict] = None,\n    data: Optional[dict] = None,\n    params: Optional[dict] = None,\n    json: Optional[dict] = None,\n    headers: Optional[dict] = None,\n    auth: Optional[dict] = None,\n) -> SlackResponse:"
+    },
+    {
+      "revision": "8fcf462cef0733a4c99f3b92f6546f7f0fe9d0b6",
+      "path": "slack_sdk/web/client.py",
+      "start_line": 5542,
+      "url": "https://github.com/slackapi/python-slack-sdk/blob/8fcf462cef0733a4c99f3b92f6546f7f0fe9d0b6/slack_sdk/web/client.py#L5542",
+      "original_excerpt": "return self.api_call(\"oauth.v2.access\", data=kwargs, include_client_token=False)"
+    },
+    {
+      "revision": "be9360ca568830d1d1d387a9fcc145ea27fc0527",
+      "path": "slack_sdk/web/client.py",
+      "start_line": 5542,
+      "url": "https://github.com/slackapi/python-slack-sdk/blob/be9360ca568830d1d1d387a9fcc145ea27fc0527/slack_sdk/web/client.py#L5542",
+      "original_excerpt": "return self.api_call(\"oauth.v2.access\", data=kwargs)"
+    }
+  ]
+}

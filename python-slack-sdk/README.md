@@ -16,6 +16,38 @@ ValueError: Cannot combine AUTHORIZATION header with AUTH argument
 
 초기 PR에서 추가한 공개 `api_call` 인자에도 호환성 문제가 있었습니다. 기존 시그니처로 `api_call`을 재정의하고 `**kwargs`를 받지 않는 사용자 래퍼는 새 인자를 전달받으면 `TypeError`가 발생할 수 있었습니다.
 
+## 코드 수정 전후
+
+왼쪽은 문제를 유발하던 코드, 오른쪽은 대응하는 수정입니다. 붉은색과 초록색으로 변경 지점을 표시하고, 각 코드 아래에 요청에 미치는 영향을 정리했습니다.
+
+이 기여에서 확인한 영향은 **OAuth 인증 실패와 기존 사용자 래퍼의 호환성 오류**입니다. 권한 상승이나 무단 접근 가능성은 검증하지 않았습니다.
+
+### 1. OAuth 요청의 기본 토큰 제외와 재주입 방지
+
+기존에는 메서드 종류를 구분하지 않고 기본 토큰을 사용했고, urllib 전송에서는 `token or self.token`으로 저장된 토큰을 다시 채웠습니다. 수정본은 네 토큰 교환 메서드에 한해 기본 토큰을 제외하고, urllib에서도 그 결정을 유지합니다. 명시적으로 전달한 요청 토큰과 저장된 `client.token`은 보존합니다.
+
+![기본 토큰 선택과 urllib 재주입의 수정 전후 코드. 왼쪽은 기본 토큰 유지와 재주입, 오른쪽은 네 메서드의 기본 토큰 제외와 재주입 제거.](images/01-default-token.png)
+
+[확대용 SVG](images/01-default-token.svg) · [토큰 선택 원본](https://github.com/slackapi/python-slack-sdk/blob/55ef4f0253189cecb930ae4161a59f4a734c0145/slack_sdk/web/internal_utils.py#L166) / [수정본](https://github.com/slackapi/python-slack-sdk/blob/be9360ca568830d1d1d387a9fcc145ea27fc0527/slack_sdk/web/internal_utils.py#L168) · [urllib 원본](https://github.com/slackapi/python-slack-sdk/blob/55ef4f0253189cecb930ae4161a59f4a734c0145/slack_sdk/web/base_client.py#L288) / [수정본](https://github.com/slackapi/python-slack-sdk/blob/be9360ca568830d1d1d387a9fcc145ea27fc0527/slack_sdk/web/base_client.py#L289)
+
+### 2. Legacy aiohttp의 Bearer·Basic 인증 충돌 보완
+
+`oauth_access`와 `openid_connect_token`은 Basic 인증을 사용합니다. 기존 Legacy aiohttp 경로에서는 여기에 기본 Bearer 헤더까지 붙어, 요청이 서버에 도달하기 전에 `ValueError`로 중단됐습니다. 내부 요청 생성 함수에 API 메서드를 전달해, 해당 요청의 기본 Bearer만 제외하도록 했습니다. 두 메서드와 두 aiohttp 모드를 조합한 **원본의 회귀 사례 4건**에서 충돌을 재현했고 수정본에서 통과시켰습니다.
+
+![Legacy aiohttp 요청의 수정 전후. 왼쪽은 Bearer와 BasicAuth를 동시에 전달해 ValueError가 발생하며, 오른쪽은 API 메서드를 전달해 기본 Bearer를 제외하고 Basic 인증 요청을 보낸다.](images/02-legacy-basic-auth.png)
+
+[확대용 SVG](images/02-legacy-basic-auth.svg) · [Legacy 요청 생성 원본](https://github.com/slackapi/python-slack-sdk/blob/55ef4f0253189cecb930ae4161a59f4a734c0145/slack_sdk/web/legacy_base_client.py#L158) / [수정본](https://github.com/slackapi/python-slack-sdk/blob/be9360ca568830d1d1d387a9fcc145ea27fc0527/slack_sdk/web/legacy_base_client.py#L158)
+
+### 3. 초기 PR의 공개 API 변경을 내부 처리로 이동
+
+이 비교의 왼쪽은 upstream 원본이 아닌 **초기 PR `8fcf462`**입니다. 새 공개 인자 `include_client_token`을 전달하던 방식을 제거하고, 기존 `api_call` 시그니처와 호출 형태로 되돌렸습니다. 기본 토큰 제외는 첫 번째 그림의 내부 함수가 처리하므로, 기존 시그니처의 사용자 재정의 메서드를 유지할 수 있습니다.
+
+![초기 PR과 리뷰 반영본의 api_call 비교. 왼쪽의 새 include_client_token 공개 인자와 호출 인자를 제거하고, 오른쪽은 기존 공개 시그니처와 호출 형태를 유지한다.](images/03-api-call-compatibility.png)
+
+[확대용 SVG](images/03-api-call-compatibility.svg) · [초기 PR 시그니처](https://github.com/slackapi/python-slack-sdk/blob/8fcf462cef0733a4c99f3b92f6546f7f0fe9d0b6/slack_sdk/web/base_client.py#L107) / [최종 시그니처](https://github.com/slackapi/python-slack-sdk/blob/be9360ca568830d1d1d387a9fcc145ea27fc0527/slack_sdk/web/base_client.py#L107) · [초기 호출](https://github.com/slackapi/python-slack-sdk/blob/8fcf462cef0733a4c99f3b92f6546f7f0fe9d0b6/slack_sdk/web/client.py#L5542) / [최종 호출](https://github.com/slackapi/python-slack-sdk/blob/be9360ca568830d1d1d387a9fcc145ea27fc0527/slack_sdk/web/client.py#L5542)
+
+그림은 관련 코드를 발췌해 줄바꿈과 타입 검사 주석을 정리했습니다. 두 번째 그림은 인증과 무관한 요청 인자를 생략했습니다. [원문 발췌와 커밋별 출처](images/source-excerpts.json)에 표시 범위를 기록했습니다.
+
 ## 최종 변경
 
 - `oauth_v2_access`, `oauth_v2_user_access`, `oauth_access`, `openid_connect_token`의 기본 클라이언트 토큰 제외를 공통 내부 함수 `_build_req_args`에서 처리했습니다.
