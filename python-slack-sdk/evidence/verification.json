@@ -1,0 +1,143 @@
+{
+  "recorded_on": "2026-12-10",
+  "project": "slackapi/python-slack-sdk",
+  "contribution": {
+    "pr_url": "https://github.com/slackapi/python-slack-sdk/pull/2147",
+    "issue_url": "https://github.com/slackapi/python-slack-sdk/issues/2109",
+    "state": "OPEN",
+    "merged": false,
+    "review_decision": "REVIEW_REQUIRED",
+    "head_commit": "be9360ca568830d1d1d387a9fcc145ea27fc0527",
+    "head_commit_url": "https://github.com/slackapi/python-slack-sdk/commit/be9360ca568830d1d1d387a9fcc145ea27fc0527",
+    "reproduction_base": "55ef4f0253189cecb930ae4161a59f4a734c0145",
+    "reply_url": "https://github.com/slackapi/python-slack-sdk/pull/2147#issuecomment-7572210467",
+    "reviewers": [
+      {
+        "login": "srtaalej",
+        "state": "COMMENTED"
+      },
+      {
+        "login": "mwbrooks",
+        "state": "COMMENTED"
+      }
+    ],
+    "mergeable": "MERGEABLE",
+    "merge_state": "BEHIND"
+  },
+  "scope": {
+    "endpoints": [
+      "oauth.v2.access",
+      "oauth.v2.user.access",
+      "oauth.access",
+      "openid.connect.token"
+    ],
+    "public_api_call_signatures_preserved": true,
+    "stored_token_preserved": true,
+    "explicit_request_auth_preserved": true
+  },
+  "environment": {
+    "os": "Windows",
+    "python": "3.11.9",
+    "shell_adapter": "WSL invoking the Windows virtual environment",
+    "dependency_versions": {
+      "pytest": "9.2.0",
+      "aiohttp": "3.14.5",
+      "boto3": "1.44.22",
+      "botocore": "1.44.22",
+      "SQLAlchemy": "2.1.10",
+      "moto": "5.2.7",
+      "mypy": "2.4.1",
+      "ruff": "0.17.6"
+    }
+  },
+  "validation": {
+    "final_focused": {
+      "passed": 40,
+      "failed": 0,
+      "subtests_passed": 35,
+      "warnings": 49,
+      "method_transport_cases": 30,
+      "existing_tests": 10,
+      "manifest": "../tests/selected-tests.txt",
+      "uses_local_mock_servers": true
+    },
+    "legacy_regression_reproduction": {
+      "expected_failures_on_base": 4,
+      "methods": [
+        "oauth_access",
+        "openid_connect_token"
+      ],
+      "transports": [
+        "legacy sync aiohttp",
+        "legacy async aiohttp"
+      ],
+      "error": "ValueError: Cannot combine AUTHORIZATION header with AUTH argument",
+      "passes_with_fix": true
+    },
+    "live_slack": {
+      "passed": 25,
+      "failed": 0,
+      "public_api_test_calls": 5,
+      "expected_invalid_code_responses": 20,
+      "credential_free": true,
+      "successful_real_oauth_exchange_tested": false,
+      "authenticated_workspace_integration_tested": false
+    },
+    "full_unit_suite": {
+      "passed_cleanly": false,
+      "failed": 11,
+      "passed": 1161,
+      "skipped": 6,
+      "warnings": 80,
+      "errors": 4,
+      "subtests_passed": 83,
+      "same_sdk_implementation_as_head": true,
+      "final_10_added_test_cases_included": false,
+      "repeated_after_final_test_extension": false,
+      "all_failures_and_collection_errors_reproduced_on_base": true,
+      "failure_groups": {
+        "sqlite_windows_file_locks": 3,
+        "s3_mock_region_mismatch": 8,
+        "sqlalchemy_dll_blocked_by_windows_application_control": 4
+      }
+    },
+    "static": {
+      "codegen": "passed",
+      "ruff": "passed",
+      "git_diff_check": "passed",
+      "mypy_linux_target": {
+        "passed": true,
+        "source_files": 107,
+        "platform_flag": "linux",
+        "execution_os": "Windows"
+      },
+      "mypy_windows": {
+        "errors": 1,
+        "location": "slack_sdk/rtm/__init__.py:200",
+        "reason": "signal.SIGHUP is unavailable on Windows"
+      },
+      "mypy_configuration_warning": "force_union_syntax is unrecognized by installed mypy 2.4.1"
+    }
+  },
+  "official_ci": {
+    "full_pass_confirmed": false,
+    "observed_checks": [
+      {
+        "context": "salesforce-cla",
+        "state": "SUCCESS"
+      }
+    ],
+    "local_python_315_or_full_matrix_run": false
+  },
+  "remaining": [
+    "Upstream main synchronization and required checks before merge",
+    "Maintainer approval",
+    "Clean full validation",
+    "Successful real OAuth exchange and authenticated workspace integration with test credentials"
+  ],
+  "provenance": {
+    "results_are_our_own_local_runs": true,
+    "reviewer_runs_excluded_from_counts": true,
+    "raw_machine_specific_logs_included": false
+  }
+}
