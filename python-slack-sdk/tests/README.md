@@ -1,12 +1,14 @@
 # 테스트 자료
 
-Python Slack SDK PR [#2147](https://github.com/slackapi/python-slack-sdk/pull/2147)의 최종 선별 검증 목록입니다.
+Python Slack SDK PR [#2147](https://github.com/slackapi/python-slack-sdk/pull/2147)의 리뷰 반영 커밋 `be9360c`를 대상으로 실행한 선별 검증 목록입니다.
+
+병합 과정에서 유지보수자가 테스트를 기존 패턴에 맞춰 재구성하고 `test_oauth_client_token.py`를 제거했습니다. 이 자료는 해당 커밋의 로컬 검증 이력을 보존합니다. [최종 승인과 테스트 정리 내용](https://github.com/slackapi/python-slack-sdk/pull/2147#pullrequestreview-6290425342)
 
 - [selected-tests.txt](selected-tests.txt): 메서드·전송 방식 회귀 사례 30건과 기존 테스트 10건을 선택하는 목록.
 - [검증 기록](../evidence/verification.json): 직접 실행한 결과와 검증 한계.
 - [회귀 테스트 코드](https://github.com/slackapi/python-slack-sdk/blob/be9360ca568830d1d1d387a9fcc145ea27fc0527/tests/slack_sdk/web/test_oauth_client_token.py): 기존 `api_call` 재정의, Basic 인증 실패 후 토큰 보존, OpenID refresh 요청을 검증하는 코드.
 
-목록의 첫 항목은 매개변수화된 테스트 30건으로 확장되고, 나머지 항목은 기존 테스트 10건입니다. 최종 결과는 **40 passed, 35 subtests passed**이며 하위 검증 35건은 별도로 집계합니다.
+목록의 첫 항목은 매개변수화된 테스트 30건으로 확장되고, 나머지 항목은 기존 테스트 10건입니다. 기록된 결과는 **40 passed, 35 subtests passed**이며 하위 검증 35건은 별도로 집계합니다.
 
 ## 다시 실행하기
 

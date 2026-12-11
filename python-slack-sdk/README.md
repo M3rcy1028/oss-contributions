@@ -1,10 +1,10 @@
 # Python Slack SDK — OAuth 토큰 교환의 기본 토큰 처리 개선
 
-**slackapi/python-slack-sdk · PR Open · 2026.12.10 기준**
+**slackapi/python-slack-sdk · Merged · 2026.12.11 병합**
 
-기존 클라이언트를 재사용할 때 남아 있는 기본 토큰이 OAuth 교환을 방해하는 문제를 수정했습니다. 두 리뷰어의 의견을 반영해 공개 메서드의 기존 호출 규약을 유지하고, Legacy aiohttp 전송의 Basic 인증 충돌도 함께 보완했습니다. 현재 PR은 열려 있으며, 관리자 승인과 공식 CI 확인을 기다리는 단계입니다.
+기존 클라이언트를 재사용할 때 남아 있는 기본 토큰이 OAuth 교환을 방해하는 문제를 수정했습니다. 두 리뷰어의 의견을 반영해 공개 메서드의 기존 호출 규약을 유지하고, Legacy aiohttp 전송의 Basic 인증 충돌도 함께 보완했습니다. 2026년 12월 11일 유지보수자 `zimeg`의 승인을 받아 `main`에 병합됐습니다.
 
-[PR #2147](https://github.com/slackapi/python-slack-sdk/pull/2147) · [연결 이슈 #2109](https://github.com/slackapi/python-slack-sdk/issues/2109) · [리뷰 반영 커밋](https://github.com/slackapi/python-slack-sdk/commit/be9360ca568830d1d1d387a9fcc145ea27fc0527)
+[PR #2147](https://github.com/slackapi/python-slack-sdk/pull/2147) · [연결 이슈 #2109](https://github.com/slackapi/python-slack-sdk/issues/2109) · [리뷰 반영 커밋](https://github.com/slackapi/python-slack-sdk/commit/be9360ca568830d1d1d387a9fcc145ea27fc0527) · [병합 커밋](https://github.com/slackapi/python-slack-sdk/commit/a73e4478fb6c1eca2544770e88e6d50057298333)
 
 ## 발견한 문제
 
@@ -49,7 +49,7 @@ ValueError: Cannot combine AUTHORIZATION header with AUTH argument
 - **수정 전(초기 PR `8fcf462`):** `**kwargs`를 받지 않는 기존 재정의 메서드에 새 인자 `include_client_token`이 전달되면 `TypeError`가 발생해 OAuth 호출이 중단됐습니다.
 - **수정 후:** 새 인자를 제거하고 기존 `api_call` 시그니처와 호출 형태를 유지합니다. 기본 토큰 제외는 내부 함수가 처리하며, 다섯 전송 방식의 기존 재정의 래퍼로 검증했습니다.
 
-최종 공개 시그니처는 upstream 원본과 같으며, 최종 선별 결과로 **40 passed, 35 subtests passed**를 달성했습니다.
+리뷰 반영본의 공개 시그니처는 upstream 원본과 같으며, 당시 선별 검증에서 **40 passed, 35 subtests passed**를 확인했습니다.
 
 [확대용 SVG](images/03-api-call-compatibility.svg) · [초기 PR 시그니처](https://github.com/slackapi/python-slack-sdk/blob/8fcf462cef0733a4c99f3b92f6546f7f0fe9d0b6/slack_sdk/web/base_client.py#L107) / [최종 시그니처](https://github.com/slackapi/python-slack-sdk/blob/be9360ca568830d1d1d387a9fcc145ea27fc0527/slack_sdk/web/base_client.py#L107) · [초기 호출](https://github.com/slackapi/python-slack-sdk/blob/8fcf462cef0733a4c99f3b92f6546f7f0fe9d0b6/slack_sdk/web/client.py#L5542) / [최종 호출](https://github.com/slackapi/python-slack-sdk/blob/be9360ca568830d1d1d387a9fcc145ea27fc0527/slack_sdk/web/client.py#L5542)
 
@@ -69,16 +69,17 @@ ValueError: Cannot combine AUTHORIZATION header with AUTH argument
 | `srtaalej`: 새 공개 인자로 인한 기존 `api_call` 재정의 호환성 문제 | 기본 토큰 처리를 내부 함수로 이동하고 기존 시그니처의 래퍼로 HTTP 회귀 검증 |
 | `srtaalej`, `mwbrooks`: `oauth_access`와 `openid_connect_token`의 Basic 인증 충돌도 보완하거나 설명 범위 축소 | 두 메서드를 보완하고 changeset 범위를 실제 동작과 일치시킴 |
 | 전체 검증 실행 여부와 결과 구분 | 직접 실행한 결과, 기존 코드에서도 재현되는 실패, 정상 OAuth 성공 경로 미검증을 PR 본문에 명시 |
+| `zimeg`: 최종 승인과 테스트 구성 정리 | 유지보수자가 기존 `unittest.TestCase`·`MockHandler` 패턴에 맞춰 테스트를 재구성하고 중복 회귀 테스트 파일을 제거한 뒤 승인 |
 
-[최초 리뷰](https://github.com/slackapi/python-slack-sdk/pull/2147#pullrequestreview-6262952018) · [리뷰 반영 답글](https://github.com/slackapi/python-slack-sdk/pull/2147#issuecomment-7572210467)
+[최초 리뷰](https://github.com/slackapi/python-slack-sdk/pull/2147#pullrequestreview-6262952018) · [리뷰 반영 답글](https://github.com/slackapi/python-slack-sdk/pull/2147#issuecomment-7572210467) · [최종 승인](https://github.com/slackapi/python-slack-sdk/pull/2147#pullrequestreview-6290425342)
 
 ## 검증 결과
 
-아래는 직접 수행한 로컬 검증 결과입니다.
+아래는 리뷰 반영 커밋 `be9360c`를 대상으로 직접 수행한 로컬 검증 결과입니다. 병합 전 유지보수자가 테스트 구성을 정리했으며, 이 표는 당시 실행 이력을 보존합니다.
 
 | 검증 | 결과 | 범위와 한계 |
 | --- | --- | --- |
-| 최종 선별 테스트 | **40 passed, 35 subtests passed** | 메서드·전송 방식 회귀 사례 30건과 기존 OAuth·명시적 인증·토큰 회전 테스트 10건 |
+| 리뷰 반영본 선별 테스트 | **40 passed, 35 subtests passed** | 메서드·전송 방식 회귀 사례 30건과 기존 OAuth·명시적 인증·토큰 회전 테스트 10건 |
 | 추가 Legacy aiohttp 회귀 재현 | 원본에서 **4 failed**, 수정본에서 통과 | 두 메서드 × legacy sync/async aiohttp의 Basic 인증 충돌 |
 | 실제 Slack 호출 | **25 passed** | `api.test` 5건과 예상한 `invalid_code` 응답 20건. 정상 토큰 발급 성공 검증은 포함하지 않음 |
 | 전체 단위 테스트 | **1161 passed, 11 failed, 4 collection errors, 6 skipped, 83 subtests passed** | 실패·수집 오류 15건 모두 원본 `55ef4f0`에서도 재현 |
@@ -90,12 +91,15 @@ ValueError: Cannot combine AUTHORIZATION header with AUTH argument
 추가 검증에서는 잘못된 Basic 인증의 오류 처리, 실패 후 저장된 토큰 보존과 일반 Bearer 요청, 모의 서버의 정상 교환, OpenID refresh 요청 파라미터를 확인했습니다.
 
 - [검증 기록](evidence/verification.json): 검증 대상 커밋, 실행 범위, 결과와 확인 당시 PR 상태.
-- [테스트 자료](tests/README.md): 최종 선별 테스트 목록과 재실행 방법.
+- [테스트 자료](tests/README.md): 리뷰 반영본의 선별 테스트 목록과 재실행 방법.
 
-## 현재 상태와 남은 사항
+검증 당시 기존 Mypy 설정 옵션 경고와 aiohttp·pytest-asyncio deprecation 경고가 있었습니다.
 
-- 2026년 12월 10일 기준 **PR은 Open이며 아직 병합을 기다리는 중입니다**. `srtaalej`와 `mwbrooks`의 리뷰는 모두 `COMMENTED`이며 관리자 최종 승인은 대기 중입니다.
-- 기존 Mypy 설정 옵션 경고와 aiohttp·pytest-asyncio deprecation 경고가 남아 있습니다.
+## 병합 결과
+
+- **2026년 12월 11일 `main`에 병합 완료**. 유지보수자 `zimeg`가 최종 승인하고 병합했습니다.
+- 유지보수자는 [병합 안내](https://github.com/slackapi/python-slack-sdk/pull/2147#issuecomment-7608050797)에서 다음 릴리스에 포함될 예정이라고 밝혔습니다.
+- [병합·승인 기록](evidence/merge.json)에 최종 커밋과 승인 정보를 보관했습니다. 기존 로컬 검증 기록은 검증 당시 상태로 보존합니다.
 
 ## 기여 과정
 

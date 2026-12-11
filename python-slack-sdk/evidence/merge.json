@@ -1,0 +1,41 @@
+{
+  "recorded_on": "2026-12-11",
+  "timezone": "Asia/Seoul",
+  "contribution": {
+    "number": 2147,
+    "title": "fix(web): omit client tokens from OAuth access requests",
+    "url": "https://github.com/slackapi/python-slack-sdk/pull/2147",
+    "state": "MERGED",
+    "merged": true,
+    "mergedAt": "2026-12-11T02:49:50Z",
+    "mergedBy": {
+      "login": "zimeg"
+    },
+    "mergeCommit": {
+      "oid": "a73e4478fb6c1eca2544770e88e6d50057298333",
+      "url": "https://github.com/slackapi/python-slack-sdk/commit/a73e4478fb6c1eca2544770e88e6d50057298333"
+    },
+    "headRefOid": "9e2cfee74c96e776bc53073ddb4a37270d4d0088",
+    "baseRefName": "main",
+    "reviews": {
+      "nodes": [
+        {
+          "author": {
+            "login": "zimeg"
+          },
+          "state": "APPROVED",
+          "submittedAt": "2026-12-11T02:43:26Z",
+          "url": "https://github.com/slackapi/python-slack-sdk/pull/2147#pullrequestreview-6290425342",
+          "body": "🐍 @M3rcy1028 Thanks so much for this fix and for tracing it through every client! Choosing the token in `_build_req_args` keeps `api_call` as it was, and both legacy aiohttp modes now work with Basic auth for all four credential exchanges.\n\n🧪 I pushed a few test adjustments so these follow the existing `unittest.TestCase` and `MockHandler` patterns, with one test for each new case:\n\n- The stale token cases stay in `test_web_client.py` and `test_async_web_client.py`.\n- The legacy modes use the shared `MockHandler`, now with `openid.connect.token` in its Basic auth paths.\n- Two `_build_req_args` tests cover a slash-prefixed method name and an explicit `token`.\n\nSince the `api_call` signature didn't change, I removed `test_oauth_client_token.py`, because the cases above already cover its wrappers and error paths. I also merged `main` to catch up.\n\nI think this is good to land 🎁"
+        }
+      ]
+    }
+  },
+  "maintainer_note": {
+    "author": "zimeg",
+    "body": "🎉 @M3rcy1028 Thanks again for this fix and the care across every client! It'll be included in the next release soon.",
+    "created_at": "2026-12-11T02:50:11Z",
+    "url": "https://github.com/slackapi/python-slack-sdk/pull/2147#issuecomment-7608050797"
+  },
+  "scope": "Merge and approval metadata. Local test results remain the historical snapshot in verification.json."
+}
