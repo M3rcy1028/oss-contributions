@@ -1,0 +1,142 @@
+{
+  "recorded_on": "2026-12-15",
+  "timezone": "Asia/Seoul",
+  "project": "SigmaHQ/pySigma-backend-splunk",
+  "contribution": {
+    "number": 107,
+    "title": "Preserve registry_delete action in CIM queries",
+    "url": "https://github.com/SigmaHQ/pySigma-backend-splunk/pull/107",
+    "state": "MERGED",
+    "merged": true,
+    "merged_at_utc": "2026-12-14T23:13:31Z",
+    "merged_at_kst": "2026-12-15T08:13:31+09:00",
+    "merged_by": "thomaspatzke",
+    "merge_commit": "d90fc56c9a0ed341dc618fe6b45db727b98f9776",
+    "merge_commit_url": "https://github.com/SigmaHQ/pySigma-backend-splunk/commit/d90fc56c9a0ed341dc618fe6b45db727b98f9776",
+    "head_commit": "d333de5ae22aae3b8c30dd86704890ba24e6dc13",
+    "base_branch": "main",
+    "changed_files": 4,
+    "additions": 56,
+    "deletions": 3,
+    "files": [
+      {
+        "path": "sigma/pipelines/splunk/splunk.py",
+        "additions": 7,
+        "deletions": 0
+      },
+      {
+        "path": "tests/test_backend_splunk.py",
+        "additions": 1,
+        "deletions": 1
+      },
+      {
+        "path": "tests/test_backend_splunk_connect.py",
+        "additions": 47,
+        "deletions": 0
+      },
+      {
+        "path": "tests/test_splunk_pipelines.py",
+        "additions": 1,
+        "deletions": 2
+      }
+    ]
+  },
+  "validation_reported_in_pr": {
+    "python": "3.14.4",
+    "pySigma": "2.2.0",
+    "splunk_enterprise": "10.6.1.1",
+    "official_cim": "8.5.0",
+    "unit_tests_passed": 254,
+    "integration_tests_passed": 57,
+    "reproduction_base": "bf57a5e",
+    "before_fix": "Two deletion query assertions and the deletion integration case fail on the unchanged upstream; the registry_event control passes.",
+    "official_cim_result": "Both the exact-key and RunMRU deletion rules return all four actions before the fix and only deleted after it; an unrelated key is excluded.",
+    "source": "https://github.com/SigmaHQ/pySigma-backend-splunk/pull/107"
+  },
+  "github_checks": {
+    "head_commit": "d333de5ae22aae3b8c30dd86704890ba24e6dc13",
+    "state": "SUCCESS",
+    "count": 13,
+    "checks": [
+      {
+        "name": "test (ubuntu-latest, 3.11)",
+        "status": "COMPLETED",
+        "conclusion": "SUCCESS",
+        "url": "https://github.com/SigmaHQ/pySigma-backend-splunk/actions/runs/48571884259/job/152103379318"
+      },
+      {
+        "name": "test (ubuntu-latest, 3.12)",
+        "status": "COMPLETED",
+        "conclusion": "SUCCESS",
+        "url": "https://github.com/SigmaHQ/pySigma-backend-splunk/actions/runs/48571884259/job/152103379286"
+      },
+      {
+        "name": "test (ubuntu-latest, 3.13)",
+        "status": "COMPLETED",
+        "conclusion": "SUCCESS",
+        "url": "https://github.com/SigmaHQ/pySigma-backend-splunk/actions/runs/48571884259/job/152103379354"
+      },
+      {
+        "name": "test (ubuntu-latest, 3.14)",
+        "status": "COMPLETED",
+        "conclusion": "SUCCESS",
+        "url": "https://github.com/SigmaHQ/pySigma-backend-splunk/actions/runs/48571884259/job/152103379504"
+      },
+      {
+        "name": "test (windows-latest, 3.11)",
+        "status": "COMPLETED",
+        "conclusion": "SUCCESS",
+        "url": "https://github.com/SigmaHQ/pySigma-backend-splunk/actions/runs/48571884259/job/152103379265"
+      },
+      {
+        "name": "test (windows-latest, 3.12)",
+        "status": "COMPLETED",
+        "conclusion": "SUCCESS",
+        "url": "https://github.com/SigmaHQ/pySigma-backend-splunk/actions/runs/48571884259/job/152103379274"
+      },
+      {
+        "name": "test (windows-latest, 3.13)",
+        "status": "COMPLETED",
+        "conclusion": "SUCCESS",
+        "url": "https://github.com/SigmaHQ/pySigma-backend-splunk/actions/runs/48571884259/job/152103379206"
+      },
+      {
+        "name": "test (windows-latest, 3.14)",
+        "status": "COMPLETED",
+        "conclusion": "SUCCESS",
+        "url": "https://github.com/SigmaHQ/pySigma-backend-splunk/actions/runs/48571884259/job/152103379796"
+      },
+      {
+        "name": "test (ubuntu-24.04-arm, 3.11)",
+        "status": "COMPLETED",
+        "conclusion": "SUCCESS",
+        "url": "https://github.com/SigmaHQ/pySigma-backend-splunk/actions/runs/48571884259/job/152103379341"
+      },
+      {
+        "name": "test (ubuntu-24.04-arm, 3.12)",
+        "status": "COMPLETED",
+        "conclusion": "SUCCESS",
+        "url": "https://github.com/SigmaHQ/pySigma-backend-splunk/actions/runs/48571884259/job/152103379254"
+      },
+      {
+        "name": "test (ubuntu-24.04-arm, 3.13)",
+        "status": "COMPLETED",
+        "conclusion": "SUCCESS",
+        "url": "https://github.com/SigmaHQ/pySigma-backend-splunk/actions/runs/48571884259/job/152103379136"
+      },
+      {
+        "name": "test (ubuntu-24.04-arm, 3.14)",
+        "status": "COMPLETED",
+        "conclusion": "SUCCESS",
+        "url": "https://github.com/SigmaHQ/pySigma-backend-splunk/actions/runs/48571884259/job/152103379039"
+      },
+      {
+        "name": "integration",
+        "status": "COMPLETED",
+        "conclusion": "SUCCESS",
+        "url": "https://github.com/SigmaHQ/pySigma-backend-splunk/actions/runs/48571884259/job/152103378675"
+      }
+    ]
+  },
+  "scope": "Merge and CI metadata checked on the recorded date. The local validation results are historical results reported in the PR, not tests rerun during this documentation update."
+}
